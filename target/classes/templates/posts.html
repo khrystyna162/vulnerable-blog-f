@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vulnerable Blog</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1, h2 { color: #333; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin-bottom: 1em; border-bottom: 1px solid #eee; padding-bottom: 1em; }
+        a { text-decoration: none; color: #007bff; }
+        a:hover { text-decoration: underline; }
+        form { margin-bottom: 2em; }
+    </style>
+</head>
+<body>
+
+<h1>My Vulnerable Blog</h1>
+
+<h2>Search Posts by Author</h2>
+<form action="/posts/search" method="get">
+    <input type="text" name="author" size="30"/>
+    <button type="submit">Search</button>
+</form>
+
+<div th:if="${searchTerm}">
+    <h2>Search results for: <span th:text="${searchTerm}"></span></h2>
+</div>
+
+<h2>All Posts</h2>
+<ul>
+    <li th:each="post : ${posts}">
+        <h3>
+            <a th:href="@{/posts/{id}(id=${post.id})}" th:text="${post.title}">Post Title</a>
+        </h3>
+        <p>By: <span th:text="${post.author}">Author Name</span></p>
+    </li>
+</ul>
+
+</body>
+</html>
